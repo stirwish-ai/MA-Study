@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MA Learning Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">MA</span>
+      <div>
+        <h1>MA Learning Hub</h1>
+        <p class="sub">Nursery to A-Level · Voice Lessons, Notes, Labs &amp; Past-Paper Drills</p>
+      </div>
+    </div>
+    <div class="row">
+      <span id="timer-badge" class="badge">Timer: Off</span>
+      <button type="button" id="start-timer-btn" class="btn silver">10m Quiz</button>
+      <button type="button" id="clear-cache-btn" class="btn ghost">Hard Reset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="card">
+      <h2>Subjects</h2>
+      <div id="stage-tabs" class="tabs">
+        <button type="button" data-stage="ALL" class="tab active">All</button>
+        <button type="button" data-stage="EY" class="tab">Early Years</button>
+        <button type="button" data-stage="PRI" class="tab">Primary</button>
+        <button type="button" data-stage="LS" class="tab">Lower Sec</button>
+        <button type="button" data-stage="OL" class="tab">O-Level</button>
+        <button type="button" data-stage="AL" class="tab">A-Level</button>
+      </div>
+      <div id="catalog" class="catalog"></div>
+    </aside>
+
+    <section class="stack">
+      <div id="subject-header" class="card">
+        <h2>Select a subject</h2>
+        <p class="meta">Chapters, voiced lessons, labs, and past-paper-pattern drills load immediately.</p>
+      </div>
+
+      <div class="card row">
+        <strong>Voice Guide:</strong>
+        <button type="button" id="voice-play-btn" class="btn gold">Play</button>
+        <button type="button" id="voice-slow-btn" class="btn silver">Slow</button>
+        <button type="button" id="voice-stop-btn" class="btn ghost">Stop</button>
+        <span id="voice-status" class="meta">Ready</span>
+      </div>
+
+      <div id="tool-tabs" class="tabs">
+        <button type="button" data-tool="practice" class="tab active">Topical &amp; Yearly</button>
+        <button type="button" data-tool="quiz" class="tab">Timed Quiz</button>
+        <button type="button" data-tool="textbook" class="tab">Notes</button>
+        <button type="button" data-tool="formulas" class="tab">Formulas</button>
+        <button type="button" data-tool="crossword" class="tab">Crossword</button>
+        <button type="button" data-tool="lab" class="tab">Virtual Lab</button>
+      </div>
+
+      <div id="filters-bar" class="card filters">
+        <select id="filter-level"><option value="">All Levels</option><option value="AS">AS</option><option value="A2">A2</option></select>
+        <select id="filter-year"><option value="">All Years</option></select>
+        <select id="filter-paper"><option value="">All Papers</option></select>
+        <select id="filter-topic"><option value="">All Topics</option></select>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3>Chapters</h3>
+          <ul id="syllabus-list" class="list"></ul>
+        </section>
+        <section class="card">
+          <div class="head-row">
+            <h3 id="tool-title">Topical &amp; Yearly</h3>
+            <span id="score-badge" class="badge">Score: 0 / 0</span>
+          </div>
+          <div id="tool-stage" class="list" style="margin-top:.65rem"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="standards.js"></script>
+  <script src="bank.js"></script>
+  <script src="studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
