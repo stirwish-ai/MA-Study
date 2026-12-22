@@ -1,0 +1,25 @@
+{
+  "name": "MA Learning Hub",
+  "short_name": "MA Hub",
+  "description": "Nursery to A-Level study hub with voiced lessons, notes, virtual labs, and past-paper-pattern drills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#c49a24",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
