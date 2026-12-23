@@ -3,118 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
   <title>MA Learning Hub</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182032;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --gold: #f5b942;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .tab, .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tab.active {
+      background: var(--gold);
+      color: #0b0f17;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn.gold {
+      background: var(--gold);
+      color: #0b0f17;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+    }
+    .badge {
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+    .panel-pane[hidden] {
+      display: none;
+    }
+    @media (max-width: 820px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="mark">MA</span>
-      <div>
+    <div class="wrap head-row">
+      <div class="brand">
         <h1>MA Learning Hub</h1>
-        <p class="sub">Nursery to A-Level · Voice Lessons, Notes, Labs &amp; Past-Paper Drills</p>
+        <p class="meta">Cambridge Pakistan · Nursery–Grade 7, O-Level &amp; AS/A-Level</p>
       </div>
-    </div>
-    <div class="row">
-      <span id="timer-badge" class="badge">Timer: Off</span>
-      <button type="button" id="start-timer-btn" class="btn silver">10m Quiz</button>
-      <button type="button" id="gen-bank-btn" class="btn silver">Gen Drills</button>
-      <button type="button" id="clear-cache-btn" class="btn ghost">Hard Reset</button>
+      <nav class="tabs" aria-label="Primary sections">
+        <button type="button" class="tab active" data-pane="books-pane">Books &amp; Reader</button>
+        <button type="button" class="tab" data-pane="notes-pane">Syllabus Notes</button>
+        <button type="button" class="tab" data-pane="studio-pane">Studio &amp; Bank</button>
+      </nav>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="card">
-      <h2>Subjects</h2>
-      <div id="stage-tabs" class="tabs">
-        <button type="button" data-stage="ALL" class="tab active">All</button>
-        <button type="button" data-stage="EY" class="tab">Early Years</button>
-        <button type="button" data-stage="PRI" class="tab">Primary</button>
-        <button type="button" data-stage="LS" class="tab">Lower Sec</button>
-        <button type="button" data-stage="OL" class="tab">O-Level</button>
-        <button type="button" data-stage="AL" class="tab">A-Level</button>
-      </div>
-      <div id="catalog" class="catalog"></div>
-    </aside>
-
-    <section class="stack">
-      <div id="subject-header" class="card">
-        <h2>Select a subject</h2>
-        <p class="meta">Chapters, voiced lessons, labs, and past-paper-pattern drills load immediately.</p>
+  <main class="wrap">
+    <section id="books-pane" class="panel-pane">
+      <div class="head-row">
+        <div>
+          <h2 style="margin:0">Digital Textbook Library</h2>
+          <p class="meta">Browse stage books or import PDF, TXT, MD, or JSON files for offline reading.</p>
+        </div>
+        <button type="button" class="btn" id="hard-reset-btn">Hard Reset</button>
       </div>
 
-      <div class="card row">
-        <strong>Voice Guide:</strong>
-        <button type="button" id="voice-play-btn" class="btn gold">Play</button>
-        <button type="button" id="voice-slow-btn" class="btn silver">Slow</button>
-        <button type="button" id="voice-stop-btn" class="btn ghost">Stop</button>
-        <span id="voice-status" class="meta">Ready</span>
+      <div class="hub-grid">
+        <aside id="book-shelf" class="card" aria-label="Book shelf"></aside>
+        <section id="book-viewer" class="card" aria-label="Book viewer"></section>
       </div>
+    </section>
 
-      <div id="tool-tabs" class="tabs">
-        <button type="button" data-tool="practice" class="tab active">Topical &amp; Yearly</button>
-        <button type="button" data-tool="quiz" class="tab">Timed Quiz</button>
-        <button type="button" data-tool="textbook" class="tab">Notes</button>
-        <button type="button" data-tool="formulas" class="tab">Formulas</button>
-        <button type="button" data-tool="crossword" class="tab">Crossword</button>
-        <button type="button" data-tool="lab" class="tab">Virtual Lab</button>
+    <section id="notes-pane" class="panel-pane" hidden>
+      <div class="card">
+        <div class="head-row">
+          <h2 style="margin:0">All-80 Catalog &amp; Unit Notes</h2>
+          <span class="badge">v10</span>
+        </div>
+        <div id="textbook-library" style="margin-top:0.75rem"></div>
+        <div id="full-notes-reader" style="margin-top:0.75rem"></div>
       </div>
+    </section>
 
-      <div id="filters-bar" class="card filters">
-        <select id="filter-level"><option value="">All Levels</option><option value="AS">AS</option><option value="A2">A2</option></select>
-        <select id="filter-year"><option value="">All Years</option></select>
-        <select id="filter-paper"><option value="">All Papers</option></select>
-        <select id="filter-topic"><option value="">All Topics</option></select>
-      </div>
-
-      <div class="grid-2">
-        <section class="card">
-          <h3>Chapters</h3>
-          <ul id="syllabus-list" class="list"></ul>
-        </section>
-        <section class="card">
-          <div class="head-row">
-            <h3 id="tool-title">Topical &amp; Yearly</h3>
-            <span id="score-badge" class="badge">Score: 0 / 0</span>
-          </div>
-          <div id="tool-stage" class="list" style="margin-top:.65rem"></div>
-        </section>
+    <section id="studio-pane" class="panel-pane" hidden>
+      <div id="app" class="card">
+        <p class="meta">Loading study studio &amp; question bank...</p>
       </div>
     </section>
   </main>
 
-  <script src="standards.js"></script>
-  <script src="bank.js"></script>
-  <script src="syllabus-generator.js"></script>
-  <script src="studio.js"></script>
-  <script src="app.js"></script>
+  <script src="./standards.js"></script>
+  <script src="./bank.js"></script>
+  <script src="./syllabus-generator.js"></script>
+  <script src="./textbook.js"></script>
+  <script src="./textbook-extra.js"></script>
+  <script src="./textbook-api.js"></script>
+  <script src="./textbook-loader.js"></script>
+  <script src="./textbook-catalog.js"></script>
+  <script src="./stage-books.js"></script>
+  <script src="./book-reader.js"></script>
+  <script src="./studio.js"></script>
+  <script src="./app.js"></script>
+
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("gen-bank-btn");
-      const status = document.getElementById("voice-status");
-      if (!btn) return;
-      btn.addEventListener("click", () => {
-        const id = window.MA?.hubState?.activeId;
-        if (!id || !window.MA_GENERATOR?.applyToHub) {
-          if (status) status.textContent = "Select a subject first";
-          return;
+    (() => {
+      const navButtons = document.querySelectorAll("[data-pane]");
+      const panes = document.querySelectorAll(".panel-pane");
+
+      function mountBooksOnce() {
+        const shelfEl = document.getElementById("book-shelf");
+        const readerEl = document.getElementById("book-viewer");
+        if (shelfEl && readerEl && !shelfEl.dataset.mounted && window.MA_BOOK_READER) {
+          shelfEl.dataset.mounted = "1";
+          window.MA_BOOK_READER.mount(shelfEl, readerEl);
         }
-        try {
-          const added = window.MA_GENERATOR.applyToHub(id, 6);
-          const total = window.MA.hubState?.subjects?.[id]?.questions?.length || added.length;
-          if (status) status.textContent = `Generated ${added.length} · Total: ${total}`;
-          if (typeof window.MA.renderWorkspace === "function") {
-            window.MA.renderWorkspace();
-          } else {
-            document.querySelector('#tool-tabs .tab[data-tool="practice"]')?.click();
-          }
-        } catch (err) {
-          if (status) status.textContent = "Drill generation failed";
-          console.error(err);
+      }
+
+      function mountCatalogOnce() {
+        const libEl = document.getElementById("textbook-library");
+        const readerEl = document.getElementById("full-notes-reader");
+        if (libEl && !libEl.dataset.mounted && window.MA_TEXTBOOK_CATALOG) {
+          libEl.dataset.mounted = "1";
+          window.MA_TEXTBOOK_CATALOG.renderLibraryInto(libEl, { readerContainer: readerEl });
         }
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.pane;
+          navButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          panes.forEach((p) => { p.hidden = p.id !== targetId; });
+          if (targetId === "books-pane") mountBooksOnce();
+          if (targetId === "notes-pane") mountCatalogOnce();
+        });
       });
-    });
+
+      document.getElementById("hard-reset-btn")?.addEventListener("click", async () => {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        location.reload();
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        mountBooksOnce();
+      });
+    })();
   </script>
 </body>
 </html>
