@@ -101,9 +101,14 @@
           return;
         }
         try {
-          const added = window.MA_GENERATOR.applyToHub(id, 2);
-          if (status) status.textContent = `Generated ${added.length} drills`;
-          window.location.reload();
+          const added = window.MA_GENERATOR.applyToHub(id, 6);
+          const total = window.MA.hubState?.subjects?.[id]?.questions?.length || added.length;
+          if (status) status.textContent = `Generated ${added.length} · Total: ${total}`;
+          if (typeof window.MA.renderWorkspace === "function") {
+            window.MA.renderWorkspace();
+          } else {
+            document.querySelector('#tool-tabs .tab[data-tool="practice"]')?.click();
+          }
         } catch (err) {
           if (status) status.textContent = "Drill generation failed";
           console.error(err);
